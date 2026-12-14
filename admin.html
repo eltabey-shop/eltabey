@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الصور · مكتب التابعي</title>
+<style>
+:root{--bg:#f7f3ec;--card:#fff;--line:#e0d7c8;--ink:#1d1a16;--mut:#7d7466;--red:#b3202a;--green:#1f9d55}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header b{font-size:1em}
+header a{color:#cfc6b6;font-size:.85em}
+main{max-width:640px;margin:0 auto;padding:14px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h1{font-size:1.15em;margin:0 0 6px}
+h2{font-size:1em;margin:0 0 8px}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:.88em}
+input[type=password],input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid #cfc6b6;border-radius:10px;background:#fffdf9}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--ink);color:#fff;cursor:pointer}
+button.wa{background:var(--green)}
+button.ghost{background:#eee6d8;color:var(--ink)}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.svc{border-top:1px solid var(--line);padding:12px 0}
+.svc:first-of-type{border-top:0}
+.svc h3{font-size:.98em;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.thumb{position:relative;width:96px}
+.thumb img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.thumb .ops{display:flex;gap:4px;margin-top:4px}
+.thumb .ops button{padding:4px 8px;font-size:.8em;background:#eee6d8;color:var(--ink)}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bar span{font-size:.85em;color:var(--mut)}
+.bar[hidden],.card[hidden]{display:none}
+.ok{color:var(--green);font-weight:700}
+.err{color:var(--red);font-weight:700}
+code{background:#eee6d8;padding:1px 5px;border-radius:5px;font-size:.85em;word-break:break-all}
+</style>
+</head>
+<body>
+<header><b>لوحة صور مكتب التابعي</b><a href="index.html">الموقع</a></header>
+<main>
+  <div class="card" id="setup">
+    <h1>تفعيل اللوحة على الموبايل</h1>
+    <p class="mut">الصفحة دي بتعدل صور الموقع. محتاجة كود واحد بيتحفظ في المتصفح بس، ومش موجود في أي ملف من الموقع.</p>
+    <p class="mut">لو مش عندك الكود: اطلبه من اللي عملك الموقع.</p>
+    <label>الكود (GitHub token)<input type="password" id="tok" autocomplete="off" dir="ltr" placeholder="github_pat_..."></label>
+    <p></p>
+    <button id="saveTok">حفظ الكود</button>
+    <p class="mut" id="setupMsg"></p>
+  </div>
+
+  <div class="card" id="panel" hidden>
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">الخدمات والصور</h2>
+      <button class="ghost" id="signOut">خروج</button>
+    </div>
+    <p class="mut" id="loadMsg">بيحمّل الصور الحالية…</p>
+    <div id="list"></div>
+  </div>
+</main>
+<div class="bar" id="bar" hidden>
+  <span id="pend">مفيش تعديلات</span>
+  <button class="wa" id="publish" disabled>انشر التعديلات</button>
+</div>
+
+<script>
+var REPO = "eltabey-shop/eltabey", BRANCH = "main", API = "https://api.github.com";
+var SERVICES = [
+  ["wood-sign","يفط خشب"],["wood-sign-lit","يفط خشب مضيئة"],["metal-sign-lit","يفط معدن مضيئة"],
+  ["banner-vinyl-flex","بنر وفنيل وفليكس"],["door-sign","لوحات أبواب"],["gate-wall-lettering","كتابة على البوابات والحوائط"],
+  ["business-cards","كروت شخصية"],["id-cards-color-sep","كارنيهات وبادجات وفصل ألوان"],["shields-trophies","طباعة على الدروع والكؤوس"],
+  ["tshirts","تيشرتات"],["mugs","مجات"],["pens","أقلام"],["medals","ميداليات"],["marble-engraving","حفر على الرخام"]
+];
+var $ = function(id){ return document.getElementById(id); };
+var albums = {}, pending = {}, dataSha = null, token = localStorage.getItem("eltabey_token") || "";
+
+function api(path, opts){
+  opts = opts || {};
+  opts.headers = Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+token}, opts.headers||{});
+  return fetch(API + path, opts).then(function(r){
+    return r.text().then(function(t){
+      var j = null; try { j = t ? JSON.parse(t) : null; } catch(e){}
+      if(!r.ok){ throw new Error((j && j.message) ? j.message : ("HTTP " + r.status)); }
+      return j;
+    });
+  });
+}
+function b64enc(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64dec(b){ return decodeURIComponent(escape(atob(b.replace(/\n/g,"")))); }
+
+function loadData(){
+  return api("/repos/"+REPO+"/contents/data.js?ref="+BRANCH).then(function(f){
+    dataSha = f.sha;
+    var txt = b64dec(f.content);
+    var m = txt.match(/albums:\s*(\{[\s\S]*\})\s*\}\s*;?\s*$/);
+    albums = m ? JSON.parse(m[1]) : {};
+  });
+}
+function dataFile(){
+  var body = '// ===== بيانات بتتغير من هنا بس: رقم الواتساب وألبومات الصور =====\n' +
+    '// الخدمات والأسعار والفروع مكتوبة HTML ثابت في index.html، وبتشتغل من غير جافاسكريبت.\n' +
+    'window.SITE = {\n  whatsapp: "201003669893",\n  albums: ' +
+    JSON.stringify(albums, null, 2) + '\n};\n';
+  return body;
+}
+function render(){
+  var html = "";
+  SERVICES.forEach(function(s){
+    var id = s[0], name = s[1], ph = albums[id] || [];
+    html += '<div class="svc" data-id="'+id+'"><h3><span>'+name+'</span><span class="mut">'+ph.length+' صورة</span></h3>';
+    html += '<div class="thumbs">';
+    ph.forEach(function(p, i){
+      var src = p.src || p;
+      var isNew = !!pending[src];
+      html += '<div class="thumb"><img src="'+(isNew ? pending[src] : src)+'" alt="">' +
+        '<div class="ops"><button data-op="up" data-id="'+id+'" data-i="'+i+'">↑</button>' +
+        '<button data-op="down" data-id="'+id+'" data-i="'+i+'">↓</button>' +
+        '<button data-op="del" data-id="'+id+'" data-i="'+i+'">✕</button></div></div>';
+    });
+    html += '</div><label class="row"><input type="file" accept="image/*" multiple data-add="'+id+'" style="display:none">' +
+      '<button class="ghost" data-pick="'+id+'">+ ضيف صور</button></label></div>';
+  });
+  $("list").innerHTML = html;
+  var n = Object.keys(pending).length;
+  $("pend").textContent = n ? (n + " صورة مستنية النشر") : "مفيش تعديلات";
+  $("publish").disabled = !n && !dirty;
+}
+var dirty = false;
+function mark(){ dirty = true; render(); }
+
+function shrink(file){
+  return new Promise(function(res){
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function(){
+      var max = 1400, w = img.width, h = img.height;
+      if(w > h && w > max){ h = Math.round(h * max / w); w = max; }
+      else if(h >= w && h > max){ w = Math.round(w * max / h); h = max; }
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = function(){ res(null); };
+    img.src = url;
+  });
+}
+
+document.addEventListener("change", function(e){
+  var inp = e.target.closest("input[data-add]");
+  if(!inp) return;
+  var id = inp.getAttribute("data-add");
+  var files = [].slice.call(inp.files || []);
+  if(!files.length) return;
+  $("pend").textContent = "بيجهز الصور…";
+  var chain = Promise.resolve();
+  files.forEach(function(f, k){
+    chain = chain.then(function(){ return shrink(f); }).then(function(dataUrl){
+      if(!dataUrl) return;
+      var path = "images/" + id + "-" + Date.now() + "-" + k + ".jpg";
+      pending[path] = dataUrl;
+      albums[id] = albums[id] || [];
+      albums[id].push({src: path});
+      render();
+    });
+  });
+  chain.then(function(){ inp.value = ""; mark(); });
+});
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("button");
+  if(!b) return;
+  if(b.id === "saveTok"){
+    var v = $("tok").value.trim();
+    if(!v){ $("setupMsg").textContent = "الصق الكود الأول."; return; }
+    token = v; localStorage.setItem("eltabey_token", v); start();
+    return;
+  }
+  if(b.id === "signOut"){ localStorage.removeItem("eltabey_token"); location.reload(); return; }
+  if(b.id === "publish"){ publish(); return; }
+  var pick = b.getAttribute("data-pick");
+  if(pick){ var inp = document.querySelector('input[data-add="'+pick+'"]'); if(inp) inp.click(); return; }
+  var op = b.getAttribute("data-op");
+  if(op){
+    var id = b.getAttribute("data-id"), i = parseInt(b.getAttribute("data-i"), 10);
+    var arr = albums[id] || [];
+    if(op === "del"){
+      var p = arr[i]; var src = (p && p.src) || p;
+      if(pending[src]) delete pending[src];
+      arr.splice(i, 1); albums[id] = arr; mark();
+    } else if(op === "up" && i > 0){
+      var t = arr[i-1]; arr[i-1] = arr[i]; arr[i] = t; albums[id] = arr; mark();
+    } else if(op === "down" && i < arr.length - 1){
+      var t2 = arr[i+1]; arr[i+1] = arr[i]; arr[i] = t2; albums[id] = arr; mark();
+    }
+  }
+});
+
+function publish(){
+  var paths = Object.keys(pending);
+  if(!paths.length && !dirty){ return; }
+  $("publish").disabled = true;
+  var done = 0;
+  $("pend").textContent = "بيرفع الصور…";
+  var chain = Promise.resolve();
+  paths.forEach(function(p){
+    chain = chain.then(function(){
+      var content = pending[p].split(",")[1];
+      return api("/repos/"+REPO+"/contents/"+p, {
+        method: "PUT",
+        body: JSON.stringify({message: "photo: " + p, content: content, branch: BRANCH})
+      }).then(function(){
+        done++; $("pend").textContent = "رفع " + done + " من " + paths.length + "…";
+      });
+    });
+  });
+  chain.then(function(){
+    return api("/repos/"+REPO+"/contents/data.js", {
+      method: "PUT",
+      body: JSON.stringify({message: "albums update", content: b64enc(dataFile()), sha: dataSha, branch: BRANCH})
+    });
+  }).then(function(){
+    pending = {}; dirty = false;
+    $("pend").innerHTML = '<span class="ok">تم النشر</span> · الموقع بيتحدث خلال دقيقة';
+    return loadData().then(render);
+  }).catch(function(err){
+    $("pend").innerHTML = '<span class="err">مش حصل النشر: '+err.message+'</span>';
+    $("publish").disabled = false;
+  });
+}
+
+function start(){
+  $("setup").hidden = true; $("panel").hidden = false; $("bar").hidden = false;
+  loadData().then(function(){ $("loadMsg").textContent = "اختار خدمة وضيف صور من الموبايل."; render(); })
+  .catch(function(err){
+    $("loadMsg").innerHTML = '<span class="err">الكود مش مقبول أو الشبكة واقعة: '+err.message+'</span>';
+  });
+}
+if(token) start();
+</script>
+</body>
+</html>
