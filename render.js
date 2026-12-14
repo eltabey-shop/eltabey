@@ -16,13 +16,15 @@
     a('<title>'+esc(c.title)+'</title>');
     a('<meta name="description" content="'+esc(c.description)+'">');
     a('<link rel="stylesheet" href="style.css">');
+    a('<script>document.documentElement.className+=" js";</script>');
     a('</head>');
     a('<body>');
+    a('<div class="progress" id="progress" aria-hidden="true"></div>');
     a('<header class="top">');
     a('  <div class="wrap bar">');
     a('    <a class="brand" href="#top"><span class="logo">ت</span><span>'+esc(c.brand)+'<small>'+esc(c.brandSub)+'</small></span><em class="lat">'+esc(c.lat)+'</em></a>');
     a('    <nav>');
-    a('      <a href="#services">الخدمات</a><a href="#prices">الأسعار</a><a href="#hours">المواعيد</a><a href="#contact">تواصل</a>');
+    a('      <a href="#about">عن المكتب</a><a href="#services">الأصناف</a><a href="#prices">الأسعار</a><a href="#hours">المواعيد</a><a href="#contact">تواصل</a>');
     a('    </nav>');
     a('    <div class="cta">');
     a('      <a class="phone" href="tel:'+esc(c.phone)+'" dir="ltr">'+esc(c.phone)+'</a>');
@@ -32,20 +34,38 @@
     a('</header>');
     a('<main id="top">');
     a('<section class="hero">');
-    a('  <div class="wrap">');
+    a('  <div class="hero-glow"></div>');
+    a('  <div class="wrap hero-in">');
+    a('    <p class="welcome"><span>'+esc(hero.welcome||"أهلا بك في مكتب التابعي للدعاية والإعلان")+'</span></p>');
     a('    <p class="eyebrow">'+esc(hero.eyebrow)+'</p>');
     a('    <h1>'+String(hero.title||"")+'</h1>');
     a('    <p class="lead">'+esc(hero.lead)+'</p>');
     if(hero.exp) a('    <p class="exp">'+esc(hero.exp)+'</p>');
     a('    <div class="actions"><a class="btn wa big" href="'+wa(c,DEFAULT_MSG)+'" target="_blank" rel="noopener">'+esc(hero.cta1)+'</a><a class="btn ghost big" href="#services">'+esc(hero.cta2)+'</a></div>');
     a('  </div>');
+    a('  <div class="hero-edge"></div>');
+    a('</section>');
+    var ab = c.about || {};
+    a('<section id="about" class="sec about">');
+    a('  <div class="wrap">');
+    a('    <h2>'+esc(ab.title||"عن المكتب")+'</h2>');
+    a('    <p class="sub">'+esc(ab.sub||"")+'</p>');
+    a('    <div class="about-grid">');
+    a('      <p class="about-text reveal">'+esc(ab.text||"")+'</p>');
+    a('      <div class="feats">');
+    (ab.feats||[]).forEach(function(f){
+      a('        <div class="feat reveal"><b>'+esc(f.title)+'</b><span>'+esc(f.text)+'</span></div>');
+    });
+    a('      </div>');
+    a('    </div>');
+    a('  </div>');
     a('</section>');
     a('<section id="services" class="wrap sec">');
-    a('  <h2>خدماتنا</h2>');
-    a('  <p class="sub">تلات مجموعات أساسية. لو محتاج حاجة مش مكتوبة، اسأل برضه.</p>');
+    a('  <h2>الأصناف</h2>');
+    a('  <p class="sub">تلات مجموعات أساسية: يفط ولوحات، مطبوعات، وهدايا وحفر. لو محتاج حاجة مش مكتوبة، اسأل برضه.</p>');
     a('  <div id="groups">');
     (c.groups||[]).forEach(function(g){
-      a('    <div class="group">');
+      a('    <div class="group reveal">');
       a('      <h3><span class="ic">'+esc(g.icon)+'</span>'+esc(g.title)+'</h3>');
       a('      <div class="cards">');
       (g.items||[]).forEach(function(it){
@@ -61,7 +81,7 @@
     a('  <p class="sub">السعر بيختلف حسب المقاس والخامة والكمية. اتصل بنا ونديك سعر واضح.</p>');
     a('  <div id="pricelist" class="pricelist">');
     (c.groups||[]).forEach(function(g){
-      a('    <div class="pgroup">');
+      a('    <div class="pgroup reveal">');
       a('      <h3>'+esc(g.title)+'</h3>');
       (g.items||[]).forEach(function(it){
         var label = (it.price && String(it.price).trim()) ? esc(it.price) : 'اسأل عن السعر';
@@ -76,7 +96,7 @@
     a('  <p class="sub">الفرع الأول بيفتح من الظهر، والثاني من المغرب لحد بالليل.</p>');
     a('  <div class="hours">');
     (c.hours||[]).forEach(function(h){
-      a('    <div class="hcard"><b>'+esc(h.name)+'</b><span>'+esc(h.time)+'</span></div>');
+      a('    <div class="hcard reveal"><b>'+esc(h.name)+'</b><span>'+esc(h.time)+'</span></div>');
     });
     a('  </div>');
     a('</section>');

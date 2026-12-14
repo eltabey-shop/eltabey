@@ -6,13 +6,15 @@
 <title>Eltabey | مكتب التابعي للدعاية والإعلان</title>
 <meta name="description" content="مكتب التابعي للدعاية والإعلان: يفط ولوحات، مطبوعات، وهدايا وحفر. اتصل أو ابعت رسالة على واتساب.">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top"><span class="logo">ت</span><span>مكتب التابعي<small>للدعاية والإعلان</small></span><em class="lat">Eltabey</em></a>
     <nav>
-      <a href="#services">الخدمات</a><a href="#prices">الأسعار</a><a href="#hours">المواعيد</a><a href="#contact">تواصل</a>
+      <a href="#about">عن المكتب</a><a href="#services">الأصناف</a><a href="#prices">الأسعار</a><a href="#hours">المواعيد</a><a href="#contact">تواصل</a>
     </nav>
     <div class="cta">
       <a class="phone" href="tel:01003669893" dir="ltr">01003669893</a>
@@ -22,19 +24,36 @@
 </header>
 <main id="top">
 <section class="hero">
-  <div class="wrap">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-in">
+    <p class="welcome"><span>أهلا بك في مكتب التابعي للدعاية والإعلان</span></p>
     <p class="eyebrow">دعاية وإعلان، طباعة · هدايا</p>
     <h1>اسمك يظهر صح،<br>على لوحة أو كارت أو هدية.</h1>
     <p class="lead">في مكتب التابعي بنعمل اليفط واللوحات والمطبوعات والهدايا المحفورة. قول لنا اللي محتاجه ونرد عليك.</p>
     <p class="exp">خبرة ٣٢ سنة في مجال الطباعة</p>
     <div class="actions"><a class="btn wa big" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%86%D8%AF%D9%83%D9%85." target="_blank" rel="noopener">ابعت طلبك على واتساب</a><a class="btn ghost big" href="#services">شوف الخدمات</a></div>
   </div>
+  <div class="hero-edge"></div>
+</section>
+<section id="about" class="sec about">
+  <div class="wrap">
+    <h2>عن المكتب</h2>
+    <p class="sub">شغل طباعة ودعاية متواصل من سنين، بإيد بتشتغل وبعين على التفاصيل.</p>
+    <div class="about-grid">
+      <p class="about-text reveal">مكتب التابعي للدعاية والإعلان بيعمل اليفط واللوحات، المطبوعات، والهدايا المحفورة. التصميم وفصل الألوان والتنفيذ في مكان واحد، والفرعين بيغطوا الصبح وبالليل.</p>
+      <div class="feats">
+        <div class="feat reveal"><b>خبرة ٣٢ سنة</b><span>شغل متواصل في الطباعة والدعاية والإعلان.</span></div>
+        <div class="feat reveal"><b>فرعين</b><span>ديسط وكفر البرامون، واحد بيفتح من الظهر والتاني لحد نص الليل.</span></div>
+        <div class="feat reveal"><b>من التصميم للتنفيذ</b><span>تجهيز التصميم وفصل الألوان قبل الطباعة، وبعدها التنفيذ.</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 <section id="services" class="wrap sec">
-  <h2>خدماتنا</h2>
-  <p class="sub">تلات مجموعات أساسية. لو محتاج حاجة مش مكتوبة، اسأل برضه.</p>
+  <h2>الأصناف</h2>
+  <p class="sub">تلات مجموعات أساسية: يفط ولوحات، مطبوعات، وهدايا وحفر. لو محتاج حاجة مش مكتوبة، اسأل برضه.</p>
   <div id="groups">
-    <div class="group">
+    <div class="group reveal">
       <h3><span class="ic">▦</span>اللافتات واليفط</h3>
       <div class="cards">
         <article class="card" data-service="wood-sign"><h4>يفط خشب</h4><p>لافتة من الخشب لواجهة المحل أو المكتب.</p></article>
@@ -45,7 +64,7 @@
         <article class="card" data-service="gate-wall-lettering"><h4>كتابة على البوابات والحوائط</h4><p>حروف وأسماء مكتوبة على البوابات والحيطان للمحلات والمكاتب.</p></article>
       </div>
     </div>
-    <div class="group">
+    <div class="group reveal">
       <h3><span class="ic">▤</span>الطباعة</h3>
       <div class="cards">
         <article class="card" data-service="business-cards"><h4>كروت شخصية</h4><p>كارت فيه اسمك وشغلك وطرق التواصل.</p></article>
@@ -53,7 +72,7 @@
         <article class="card" data-service="shields-trophies"><h4>طباعة على الدروع والكؤوس</h4><p>اسم أو شعار مطبوع على درع أو كأس للتكريم.</p></article>
       </div>
     </div>
-    <div class="group">
+    <div class="group reveal">
       <h3><span class="ic">✦</span>الهدايا والحفر</h3>
       <div class="cards">
         <article class="card" data-service="tshirts"><h4>تيشرتات</h4><p>تيشرت مطبوع بالاسم أو الشعار للفرق والمناسبات.</p></article>
@@ -69,7 +88,7 @@
   <h2>الأسعار</h2>
   <p class="sub">السعر بيختلف حسب المقاس والخامة والكمية. اتصل بنا ونديك سعر واضح.</p>
   <div id="pricelist" class="pricelist">
-    <div class="pgroup">
+    <div class="pgroup reveal">
       <h3>اللافتات واليفط</h3>
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D9%8A%D9%81%D8%B7%20%D8%AE%D8%B4%D8%A8" target="_blank" rel="noopener"><span>يفط خشب</span><b class="call">اسأل عن السعر <i>›</i></b></a>
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D9%8A%D9%81%D8%B7%20%D8%AE%D8%B4%D8%A8%20%D9%85%D8%B6%D9%8A%D8%A6%D8%A9" target="_blank" rel="noopener"><span>يفط خشب مضيئة</span><b class="call">اسأل عن السعر <i>›</i></b></a>
@@ -78,13 +97,13 @@
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A3%D8%A8%D9%88%D8%A7%D8%A8" target="_blank" rel="noopener"><span>لوحات أبواب</span><b class="call">اسأل عن السعر <i>›</i></b></a>
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D9%83%D8%AA%D8%A7%D8%A8%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%88%D8%A7%D8%A8%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%A6%D8%B7" target="_blank" rel="noopener"><span>كتابة على البوابات والحوائط</span><b class="call">اسأل عن السعر <i>›</i></b></a>
     </div>
-    <div class="pgroup">
+    <div class="pgroup reveal">
       <h3>الطباعة</h3>
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D9%83%D8%B1%D9%88%D8%AA%20%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9" target="_blank" rel="noopener"><span>كروت شخصية</span><b class="call">اسأل عن السعر <i>›</i></b></a>
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D9%83%D8%A7%D8%B1%D9%86%D9%8A%D9%87%D8%A7%D8%AA%20%D9%88%D8%A8%D8%A7%D8%AF%D8%AC%D8%A7%D8%AA%20%D9%88%D9%81%D8%B5%D9%84%20%D8%A3%D9%84%D9%88%D8%A7%D9%86" target="_blank" rel="noopener"><span>كارنيهات وبادجات وفصل ألوان</span><b class="call">اسأل عن السعر <i>›</i></b></a>
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B9%20%D9%88%D8%A7%D9%84%D9%83%D8%A4%D9%88%D8%B3" target="_blank" rel="noopener"><span>طباعة على الدروع والكؤوس</span><b class="call">اسأل عن السعر <i>›</i></b></a>
     </div>
-    <div class="pgroup">
+    <div class="pgroup reveal">
       <h3>الهدايا والحفر</h3>
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D8%AA%D9%8A%D8%B4%D8%B1%D8%AA%D8%A7%D8%AA" target="_blank" rel="noopener"><span>تيشرتات</span><b class="call">اسأل عن السعر <i>›</i></b></a>
       <a class="prow" href="https://wa.me/201003669893?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D8%AC%D8%A7%D8%AA" target="_blank" rel="noopener"><span>مجات</span><b class="call">اسأل عن السعر <i>›</i></b></a>
@@ -98,8 +117,8 @@
   <h2>مواعيد العمل</h2>
   <p class="sub">الفرع الأول بيفتح من الظهر، والثاني من المغرب لحد بالليل.</p>
   <div class="hours">
-    <div class="hcard"><b>الفرع الأول · ديسط</b><span>من 12 الظهر لـ 6 المغرب</span></div>
-    <div class="hcard"><b>الفرع الثاني · كفر البرامون</b><span>من 6 المغرب لـ 12 بالليل</span></div>
+    <div class="hcard reveal"><b>الفرع الأول · ديسط</b><span>من 12 الظهر لـ 6 المغرب</span></div>
+    <div class="hcard reveal"><b>الفرع الثاني · كفر البرامون</b><span>من 6 المغرب لـ 12 بالليل</span></div>
   </div>
 </section>
 <section id="contact" class="sec alt">

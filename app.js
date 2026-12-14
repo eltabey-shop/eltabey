@@ -95,4 +95,29 @@
     });
     refresh();
   }
+
+  // ===== شريط تقدم القراءة + ظهور العناصر مع السكرول =====
+  var pbar = document.getElementById("progress");
+  if(pbar){
+    var onScroll = function(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var top = window.pageYOffset || h.scrollTop || 0;
+      pbar.style.width = (max > 0 ? (top / max) * 100 : 0).toFixed(2) + "%";
+    };
+    window.addEventListener("scroll", onScroll, {passive:true});
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+  var revs = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && revs.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
+    Array.prototype.forEach.call(revs, function(el){ io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(revs, function(el){ el.classList.add("in"); });
+  }
 })();
