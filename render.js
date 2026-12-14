@@ -6,7 +6,7 @@
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
   // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
   // ما يفضلش ماسك نسخة قديمة من الكاش.
-  var V = "20261215b";
+  var V = "20261215c";
   function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
   function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 
@@ -18,7 +18,7 @@
     a('<head>');
     a('<meta charset="utf-8">');
     a('<meta name="viewport" content="width=device-width,initial-scale=1">');
-    a('<meta name="color-scheme" content="light">');
+    a('<meta name="color-scheme" content="only light">');
     a('<meta name="theme-color" content="#faf6ef">');
     a('<title>'+esc(c.title)+'</title>');
     a('<meta name="description" content="'+esc(c.description)+'">');
