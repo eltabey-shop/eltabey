@@ -309,7 +309,7 @@ function addService(){
 
 function preview(){
   var out=renderSite(content);
-  $("pvFrame").srcdoc=out.html.replace('<link rel="stylesheet" href="style.css">','<base href="'+BASE+'"><link rel="stylesheet" href="style.css">');
+  $("pvFrame").srcdoc=out.html.replace('<link rel="stylesheet" href="style.css','<base href="'+BASE+'"><link rel="stylesheet" href="style.css');
   $("pv").hidden=false;
 }
 

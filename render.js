@@ -4,6 +4,11 @@
   function waNum(c){ return String(c.whatsapp||"").replace(/\D/g,""); }
   function wa(c, msg){ return "https://wa.me/"+waNum(c)+"?text="+encodeURIComponent(msg); }
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
+  // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
+  // ما يفضلش ماسك نسخة قديمة من الكاش.
+  var V = "20261215b";
+  function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
+  function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 
   function renderSite(c){
     var o=[], a=function(s){o.push(s);};
@@ -13,9 +18,11 @@
     a('<head>');
     a('<meta charset="utf-8">');
     a('<meta name="viewport" content="width=device-width,initial-scale=1">');
+    a('<meta name="color-scheme" content="light">');
+    a('<meta name="theme-color" content="#faf6ef">');
     a('<title>'+esc(c.title)+'</title>');
     a('<meta name="description" content="'+esc(c.description)+'">');
-    a('<link rel="stylesheet" href="style.css">');
+    a('<link rel="stylesheet" href="style.css?v='+V+'">');
     a('<script>document.documentElement.className+=" js";</script>');
     a('</head>');
     a('<body>');
@@ -31,6 +38,12 @@
     a('      <a class="btn wa" href="'+wa(c,DEFAULT_MSG)+'" target="_blank" rel="noopener">واتساب</a>');
     a('    </div>');
     a('  </div>');
+    a('  <nav class="tabs" aria-label="أقسام الموقع"><div class="wrap tabs-in">');
+    a('    <a href="#services">الأصناف</a>');
+    a('    <a href="#prices">الأسعار</a>');
+    a('    <a href="#hours">المواعيد</a>');
+    a('    <a href="#contact" class="t-contact">تواصل</a>');
+    a('  </div></nav>');
     a('</header>');
     a('<main id="top">');
     a('<section class="hero">');
@@ -64,8 +77,8 @@
     a('  <h2>الأصناف</h2>');
     a('  <p class="sub">تلات مجموعات أساسية: يفط ولوحات، مطبوعات، وهدايا وحفر. لو محتاج حاجة مش مكتوبة، اسأل برضه.</p>');
     a('  <div id="groups">');
-    (c.groups||[]).forEach(function(g){
-      a('    <div class="group reveal">');
+    (c.groups||[]).forEach(function(g,n){
+      a('    <div class="group reveal" id="group-'+(n+1)+'">');
       a('      <h3><span class="ic">'+esc(g.icon)+'</span>'+esc(g.title)+'</h3>');
       a('      <div class="cards">');
       (g.items||[]).forEach(function(it){
@@ -138,8 +151,8 @@
     a('    <button type="button" class="al-nav al-next" id="alNext" aria-label="التالي">‹</button>');
     a('  </div>');
     a('</div>');
-    a('<script src="data.js"></script>');
-    a('<script src="app.js"></script>');
+    a('<script src="data.js?v='+V+'"></script>');
+    a('<script src="app.js?v='+V+'"></script>');
     a('</body>');
     a('</html>');
     var html = o.join("\n") + "\n";

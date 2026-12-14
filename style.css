@@ -6,6 +6,7 @@
    لأنه لون العلامة نفسها.
    ============================================================ */
 :root{
+  color-scheme:light;      /* ثبّت الصفحة على الوضع الفاتح حتى لو الموبايل شغال دارك مود */
   /* لوحة واحدة */
   --paper:#faf6ef;        /* ورقي كريمي */
   --paper-2:#f4ecdd;      /* كريمي أغمق للفواصل */
@@ -78,7 +79,7 @@ h1{font-size:clamp(30px,7vw,56px);line-height:1.22;margin:12px 0 16px;animation:
 @keyframes riseIn{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
 
 /* الأقسام */
-.sec{padding:58px 0}
+.sec{padding-block:58px}
 .sec.alt{background:linear-gradient(180deg,var(--paper-2),#efe6d6)}
 h2{font-size:clamp(24px,5vw,36px);display:flex;align-items:center;gap:12px}
 h2:before{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg);border-radius:2px;flex:none}
@@ -94,7 +95,29 @@ h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--lin
 .feat b{display:block;color:var(--brand-2);font-size:1.02em;margin-bottom:2px}
 .feat span{color:var(--mut);font-size:.93em}
 
+/* شريط الأقسام: جوّه الهيدر الثابت، بيظهر على الموبايل بس
+   (على الشاشات الكبيرة فيه نافيجيشن في نفس الهيدر) */
+.tabs{display:none}
+@media(max-width:719px){
+  .tabs{display:block;border-top:1px solid var(--line);background:rgba(250,246,239,.94);backdrop-filter:blur(10px)}
+  .tabs-in{display:flex;gap:8px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;-ms-overflow-style:none}
+  .tabs-in::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;white-space:nowrap;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fffdf8;font-weight:800;font-size:.86em;color:var(--ink-soft);box-shadow:var(--shadow-sm);transition:background .2s,border-color .2s,color .2s}
+  .tabs a:hover,.tabs a:active{background:linear-gradient(180deg,#fdf3dd,#f3e6c8);border-color:#e8d6ae;color:var(--brand-2)}
+}
+@media(max-width:359px){
+  :root{--hdr:111px}
+  .tabs-in{padding:7px 14px;gap:6px}
+  .tabs a{padding:6px 11px;font-size:.8em}
+}
+
 /* الأصناف */
+/* الهيدر ثابت، فالعنوان بعد النزول لازم يوقف تحته مش وراه.
+   --hdr = ارتفاع الهيدر الثابت، --secpad = البادينج العلوي للقسم */
+:root{--hdr:73px;--secpad:58px}
+@media(max-width:719px){:root{--hdr:130px}}
+.group{scroll-margin-top:calc(var(--hdr) + 12px)}
+section[id]{scroll-margin-top:calc(var(--hdr) + 12px - var(--secpad))}
 .group{margin-bottom:34px}
 .group h3{display:flex;align-items:center;gap:10px;font-size:1.24em;margin:0 0 16px;padding-inline-start:12px;border-inline-start:4px solid var(--brand)}
 .ic{color:var(--gold);font-size:1.1em}
@@ -145,6 +168,8 @@ footer .wrap:after{content:"";display:block;height:2px;width:56px;margin:14px au
 /* ظهور العناصر مع السكرول (لما الجافاسكريبت شغال بس) */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
+/* اللي بينزل عليه اللينك يظهر على طول من غير ما يتزحزح، عشان يوقف مكانه الصح */
+.js .reveal:target{opacity:1;transform:none;transition:none}
 
 /* ألبوم الصور */
 .album{position:fixed;inset:0;z-index:100;background:#0e0906;display:flex;flex-direction:column;color:#fff}
@@ -180,9 +205,14 @@ footer .wrap:after{content:"";display:block;height:2px;width:56px;margin:14px au
   .cta .btn{padding:8px 12px;font-size:.88em}
   .btn{padding:9px 16px}
   .hero{padding:44px 0 60px}
-  .sec{padding:44px 0}
+  .sec{padding-block:44px}
   .al-nav{position:absolute;bottom:64px;z-index:2;width:44px;height:44px;background:#00000099}
   .al-prev{right:12px}.al-next{left:12px}
+  :root{--hdr:116px;--secpad:44px}
+}
+@media(max-width:359px){
+  /* الشاشات الضيقة جداً: الرقم في قسم التواصل، والمساحة تروح لاسم المكتب */
+  .phone{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
