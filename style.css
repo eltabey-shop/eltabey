@@ -37,7 +37,7 @@ h1,h2,h3,h4{margin:0;line-height:1.35}
 
 /* الهيدر */
 .top{position:sticky;top:0;z-index:40;background:rgba(250,246,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;line-height:1.2}
 .brand small{display:block;font-weight:600;color:var(--mut);font-size:.7em}
 .logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:24px;color:#fff;background:radial-gradient(120% 120% at 20% 10%,#d2452a,var(--brand-2));box-shadow:0 6px 16px rgba(180,52,27,.3),inset 0 1px 0 rgba(255,255,255,.25)}
@@ -170,11 +170,14 @@ footer .wrap:after{content:"";display:block;height:2px;width:56px;margin:14px au
   .hero{padding:104px 0 112px}
 }
 @media(max-width:520px){
-  .bar{gap:10px;padding:8px 0}
-  .logo{width:38px;height:38px;font-size:21px;border-radius:11px}
+  .bar{gap:8px;padding-block:8px;flex-wrap:nowrap}
+  .brand{min-width:0;flex:1 1 auto;font-size:.95em;gap:9px}
+  .brand small{font-size:.66em}
+  .logo{width:36px;height:36px;font-size:20px;border-radius:10px;flex:none}
   .lat{display:none}
-  .phone{font-size:.86em}
-  .cta{gap:8px}
+  .cta{gap:8px;flex:none}
+  .phone{font-size:.78em;letter-spacing:0}
+  .cta .btn{padding:8px 12px;font-size:.88em}
   .btn{padding:9px 16px}
   .hero{padding:44px 0 60px}
   .sec{padding:44px 0}
