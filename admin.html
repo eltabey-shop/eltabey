@@ -4,240 +4,358 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة الصور · مكتب التابعي</title>
+<title>لوحة تحكم · مكتب التابعي</title>
 <style>
-:root{--bg:#f7f3ec;--card:#fff;--line:#e0d7c8;--ink:#1d1a16;--mut:#7d7466;--red:#b3202a;--green:#1f9d55}
+:root{--bg:#f7f3ec;--card:#fff;--line:#e0d7c8;--ink:#1d1a16;--mut:#7d7466;--red:#b3202a;--green:#1f9d55;--wa:#1faa55}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-header b{font-size:1em}
-header a{color:#cfc6b6;font-size:.85em}
-main{max-width:640px;margin:0 auto;padding:14px 12px 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-h1{font-size:1.15em;margin:0 0 6px}
-h2{font-size:1em;margin:0 0 8px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+header b{font-size:.98em}
+header .acts{display:flex;gap:8px}
+main{max-width:680px;margin:0 auto;padding:12px 10px 110px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+h1{font-size:1.1em;margin:0 0 8px}
+h2{font-size:1em;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 p{margin:6px 0}
-.mut{color:var(--mut);font-size:.88em}
-input[type=password],input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid #cfc6b6;border-radius:10px;background:#fffdf9}
-button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--ink);color:#fff;cursor:pointer}
-button.wa{background:var(--green)}
+.mut{color:var(--mut);font-size:.86em}
+label{display:block;margin:8px 0 4px;font-weight:600;font-size:.9em}
+input,textarea,select{width:100%;font:inherit;padding:10px;border:1px solid #cfc6b6;border-radius:10px;background:#fffdf9}
+textarea{min-height:64px}
+button{font:inherit;border:0;border-radius:10px;padding:11px 14px;background:var(--ink);color:#fff;cursor:pointer}
+button.wa{background:var(--wa)}
 button.ghost{background:#eee6d8;color:var(--ink)}
-button:disabled{opacity:.5}
+button.danger{background:#f3dede;color:var(--red)}
+button.mini{padding:7px 10px;font-size:.85em}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.svc{border-top:1px solid var(--line);padding:12px 0}
+.svc{border-top:1px solid var(--line);padding:6px 0}
+.svcrow{width:100%;text-align:start;background:transparent;color:inherit;padding:10px 2px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:1em;border-radius:10px}
+.svcrow:active{background:#f3ece0}
+.svcbody{border-top:1px dashed var(--line);margin-top:4px;padding-top:10px}
 .svc:first-of-type{border-top:0}
-.svc h3{font-size:.98em;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.svc .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.svc .name{font-weight:700}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.thumb{position:relative;width:96px}
-.thumb img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.thumb{width:88px}
+.thumb img{width:88px;height:88px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 .thumb .ops{display:flex;gap:4px;margin-top:4px}
-.thumb .ops button{padding:4px 8px;font-size:.8em;background:#eee6d8;color:var(--ink)}
-.bar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.bar span{font-size:.85em;color:var(--mut)}
+.thumb .ops button{padding:5px 7px;font-size:.8em;background:#eee6d8;color:var(--ink)}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
 .bar[hidden],.card[hidden]{display:none}
+.bar span{font-size:.82em;color:var(--mut);flex:1}
 .ok{color:var(--green);font-weight:700}
 .err{color:var(--red);font-weight:700}
-code{background:#eee6d8;padding:1px 5px;border-radius:5px;font-size:.85em;word-break:break-all}
+.groupbox{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.groupbox h3{margin:0 0 6px;font-size:.95em;color:#7a1f0f}
+.pv{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
+.pv[hidden]{display:none}
+.pv .pvt{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--ink);color:#fff}
+.pv iframe{flex:1;border:0;width:100%}
 </style>
 </head>
 <body>
-<header><b>لوحة صور مكتب التابعي</b><a href="index.html">الموقع</a></header>
+<header>
+  <b>لوحة تحكم مكتب التابعي</b>
+  <div class="acts">
+    <button class="ghost mini" id="btnPreview">معاينة</button>
+    <button class="ghost mini" id="btnOut">خروج</button>
+  </div>
+</header>
 <main>
   <div class="card" id="setup">
     <h1>تفعيل اللوحة على الموبايل</h1>
-    <p class="mut">الصفحة دي بتعدل صور الموقع. محتاجة كود واحد بيتحفظ في المتصفح بس، ومش موجود في أي ملف من الموقع.</p>
-    <p class="mut">لو مش عندك الكود: اطلبه من اللي عملك الموقع.</p>
-    <label>الكود (GitHub token)<input type="password" id="tok" autocomplete="off" dir="ltr" placeholder="github_pat_..."></label>
+    <p class="mut">الصفحة دي بتعدل الموقع. محتاجة كود واحد بيتحفظ في المتصفح بس، ومش موجود في أي ملف من الموقع.</p>
+    <label>الكود (GitHub token)</label>
+    <input type="password" id="tok" autocomplete="off" dir="ltr" placeholder="github_pat_...">
     <p></p>
     <button id="saveTok">حفظ الكود</button>
     <p class="mut" id="setupMsg"></p>
   </div>
 
-  <div class="card" id="panel" hidden>
-    <div class="row" style="justify-content:space-between">
-      <h2 style="margin:0">الخدمات والصور</h2>
-      <button class="ghost" id="signOut">خروج</button>
+  <div id="panel" hidden>
+    <div class="card">
+      <h2>الكلام اللي فوق <button class="ghost mini" id="editHero">تعديل</button></h2>
+      <div id="heroView" class="mut"></div>
     </div>
-    <p class="mut" id="loadMsg">بيحمّل الصور الحالية…</p>
-    <div id="list"></div>
+
+    <div class="card">
+      <h2>الخدمات <button class="ghost mini" id="addSvc">+ خدمة جديدة</button></h2>
+      <div id="groups"></div>
+    </div>
+
+    <div class="card">
+      <h2>الفروع <button class="ghost mini" id="addBranch">+ فرع</button></h2>
+      <div id="branches"></div>
+    </div>
+
+    <div class="card">
+      <h2>المواعيد <button class="ghost mini" id="addHour">+ موعد</button></h2>
+      <div id="hours"></div>
+    </div>
   </div>
 </main>
+
 <div class="bar" id="bar" hidden>
   <span id="pend">مفيش تعديلات</span>
-  <button class="wa" id="publish" disabled>انشر التعديلات</button>
+  <button class="ghost mini" id="btnUndo" hidden>تراجع</button>
+  <button class="wa" id="publish" disabled>انشر</button>
 </div>
 
-<script>
-var REPO = "eltabey-shop/eltabey", BRANCH = "main", API = "https://api.github.com";
-var SERVICES = [
-  ["wood-sign","يفط خشب"],["wood-sign-lit","يفط خشب مضيئة"],["metal-sign-lit","يفط معدن مضيئة"],
-  ["banner-vinyl-flex","بنر وفنيل وفليكس"],["door-sign","لوحات أبواب"],["gate-wall-lettering","كتابة على البوابات والحوائط"],
-  ["business-cards","كروت شخصية"],["id-cards-color-sep","كارنيهات وبادجات وفصل ألوان"],["shields-trophies","طباعة على الدروع والكؤوس"],
-  ["tshirts","تيشرتات"],["mugs","مجات"],["pens","أقلام"],["medals","ميداليات"],["marble-engraving","حفر على الرخام"]
-];
-var $ = function(id){ return document.getElementById(id); };
-var albums = {}, pending = {}, dataSha = null, token = localStorage.getItem("eltabey_token") || "";
+<div class="pv" id="pv" hidden>
+  <div class="pvt"><b>معاينة قبل النشر</b><button class="ghost mini" id="pvClose">إغلاق</button></div>
+  <iframe id="pvFrame"></iframe>
+</div>
 
-function api(path, opts){
-  opts = opts || {};
-  opts.headers = Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+token}, opts.headers||{});
-  return fetch(API + path, opts).then(function(r){
+<script src="render.js"></script>
+<script>
+var REPO="eltabey-shop/eltabey", BRANCH="main", API="https://api.github.com", BASE="https://eltabey-shop.github.io/eltabey/";
+var $=function(i){return document.getElementById(i)};
+var token=localStorage.getItem("eltabey_token")||"";
+var content=null, contentSha=null, dirty=false, pending={}, openSvc=null;
+
+function api(path,opts){
+  opts=opts||{};
+  opts.headers=Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+token},opts.headers||{});
+  return fetch(API+path,opts).then(function(r){
     return r.text().then(function(t){
-      var j = null; try { j = t ? JSON.parse(t) : null; } catch(e){}
-      if(!r.ok){ throw new Error((j && j.message) ? j.message : ("HTTP " + r.status)); }
+      var j=null; try{j=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok) throw new Error((j&&j.message)?j.message:("HTTP "+r.status));
       return j;
     });
   });
 }
-function b64enc(str){ return btoa(unescape(encodeURIComponent(str))); }
-function b64dec(b){ return decodeURIComponent(escape(atob(b.replace(/\n/g,"")))); }
+function b64enc(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64dec(s){return decodeURIComponent(escape(atob(String(s).replace(/\n/g,""))))}
+function getFile(p){return api("/repos/"+REPO+"/contents/"+p+"?ref="+BRANCH)}
+function putFile(p,text,sha,msg){
+  var body={message:msg||("update "+p),content:b64enc(text),branch:BRANCH};
+  if(sha) body.sha=sha;
+  return api("/repos/"+REPO+"/contents/"+p,{method:"PUT",body:JSON.stringify(body)});
+}
+function setPend(msg){$("pend").textContent=msg}
+function mark(){dirty=true;refreshBar()}
+function refreshBar(){
+  var n=Object.keys(pending).length;
+  if(!dirty && !n) setPend("مفيش تعديلات");
+  else if(n) setPend(n+" صورة مستنية النشر");
+  else setPend("فيه تعديلات لسه متنشرة");
+  $("publish").disabled=!(dirty||n);
+  $("btnUndo").hidden=!localStorage.getItem("eltabey_undo");
+}
 
-function loadData(){
-  return api("/repos/"+REPO+"/contents/data.js?ref="+BRANCH).then(function(f){
-    dataSha = f.sha;
-    var txt = b64dec(f.content);
-    var m = txt.match(/albums:\s*(\{[\s\S]*\})\s*\}\s*;?\s*$/);
-    albums = m ? JSON.parse(m[1]) : {};
-  });
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+function viewHero(){
+  var h=content.hero||{};
+  $("heroView").innerHTML='<div>'+esc(h.eyebrow)+'</div><div style="font-weight:700;color:#1d1a16">'+esc(String(h.title||"").replace(/<br\s*\/?>/g," "))+'</div><div>'+esc(h.exp)+'</div>';
 }
-function dataFile(){
-  var body = '// ===== بيانات بتتغير من هنا بس: رقم الواتساب وألبومات الصور =====\n' +
-    '// الخدمات والأسعار والفروع مكتوبة HTML ثابت في index.html، وبتشتغل من غير جافاسكريبت.\n' +
-    'window.SITE = {\n  whatsapp: "201003669893",\n  albums: ' +
-    JSON.stringify(albums, null, 2) + '\n};\n';
-  return body;
-}
-function render(){
-  var html = "";
-  SERVICES.forEach(function(s){
-    var id = s[0], name = s[1], ph = albums[id] || [];
-    html += '<div class="svc" data-id="'+id+'"><h3><span>'+name+'</span><span class="mut">'+ph.length+' صورة</span></h3>';
-    html += '<div class="thumbs">';
-    ph.forEach(function(p, i){
-      var src = p.src || p;
-      var isNew = !!pending[src];
-      html += '<div class="thumb"><img src="'+(isNew ? pending[src] : src)+'" alt="">' +
-        '<div class="ops"><button data-op="up" data-id="'+id+'" data-i="'+i+'">↑</button>' +
-        '<button data-op="down" data-id="'+id+'" data-i="'+i+'">↓</button>' +
-        '<button data-op="del" data-id="'+id+'" data-i="'+i+'">✕</button></div></div>';
+function viewGroups(){
+  var html="";
+  (content.groups||[]).forEach(function(g,gi){
+    html+='<div class="groupbox"><h3>'+esc(g.title)+'</h3>';
+    (g.items||[]).forEach(function(it,ii){
+      var key=gi+":"+ii, open=(openSvc===key);
+      var ph=(content.albums&&content.albums[it.id])||[];
+      html+='<div class="svc"><button class="svcrow" data-act="toggle" data-g="'+gi+'" data-i="'+ii+'">'+
+        '<span>'+esc(it.name)+'</span><span class="mut">'+(ph.length?ph.length+' صورة ':'')+(open?'\u25B2':'\u25BC')+'</span></button>';
+      if(open){
+        html+='<div class="svcbody"><div class="mut">'+esc(it.desc)+'</div>';
+        html+='<div class="thumbs">'+ph.map(function(p,k){
+          var src=p.src||p, isNew=!!pending[src];
+          return '<div class="thumb"><img src="'+(isNew?pending[src]:src)+'" alt="">'+
+          '<div class="ops"><button data-act="up" data-g="'+gi+'" data-i="'+ii+'" data-k="'+k+'">\u2191</button>'+
+          '<button data-act="down" data-g="'+gi+'" data-i="'+ii+'" data-k="'+k+'">\u2193</button>'+
+          '<button data-act="delph" data-g="'+gi+'" data-i="'+ii+'" data-k="'+k+'">\u2715</button></div></div>';
+        }).join('')+'</div>';
+        html+='<div class="row">'+
+          '<input type="file" accept="image/*" multiple data-add="'+esc(it.id)+'" style="display:none">'+
+          '<button class="wa" data-act="pick" data-g="'+gi+'" data-i="'+ii+'">+ ضيف صور</button>'+
+          '<button class="ghost mini" data-act="edit" data-g="'+gi+'" data-i="'+ii+'">تعديل</button>'+
+          '<button class="danger mini" data-act="del" data-g="'+gi+'" data-i="'+ii+'">حذف</button></div></div>';
+      }
+      html+='</div>';
     });
-    html += '</div><label class="row"><input type="file" accept="image/*" multiple data-add="'+id+'" style="display:none">' +
-      '<button class="ghost" data-pick="'+id+'">+ ضيف صور</button></label></div>';
+    html+='</div>';
   });
-  $("list").innerHTML = html;
-  var n = Object.keys(pending).length;
-  $("pend").textContent = n ? (n + " صورة مستنية النشر") : "مفيش تعديلات";
-  $("publish").disabled = !n && !dirty;
+  $("groups").innerHTML=html;
 }
-var dirty = false;
-function mark(){ dirty = true; render(); }
-
-function shrink(file){
-  return new Promise(function(res){
-    var img = new Image(), url = URL.createObjectURL(file);
-    img.onload = function(){
-      var max = 1400, w = img.width, h = img.height;
-      if(w > h && w > max){ h = Math.round(h * max / w); w = max; }
-      else if(h >= w && h > max){ w = Math.round(w * max / h); h = max; }
-      var c = document.createElement("canvas"); c.width = w; c.height = h;
-      c.getContext("2d").drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url);
-      res(c.toDataURL("image/jpeg", 0.82));
-    };
-    img.onerror = function(){ res(null); };
-    img.src = url;
-  });
+function viewBranches(){
+  $("branches").innerHTML=(content.branches||[]).map(function(b,i){
+    return '<div class="svc"><input value="'+esc(b)+'" data-b="'+i+'"><div class="row" style="margin-top:6px"><button class="danger mini" data-act="delbr" data-i="'+i+'">حذف</button></div></div>';
+  }).join('');
 }
-
-document.addEventListener("change", function(e){
-  var inp = e.target.closest("input[data-add]");
-  if(!inp) return;
-  var id = inp.getAttribute("data-add");
-  var files = [].slice.call(inp.files || []);
-  if(!files.length) return;
-  $("pend").textContent = "بيجهز الصور…";
-  var chain = Promise.resolve();
-  files.forEach(function(f, k){
-    chain = chain.then(function(){ return shrink(f); }).then(function(dataUrl){
-      if(!dataUrl) return;
-      var path = "images/" + id + "-" + Date.now() + "-" + k + ".jpg";
-      pending[path] = dataUrl;
-      albums[id] = albums[id] || [];
-      albums[id].push({src: path});
-      render();
-    });
-  });
-  chain.then(function(){ inp.value = ""; mark(); });
-});
-
-document.addEventListener("click", function(e){
-  var b = e.target.closest("button");
-  if(!b) return;
-  if(b.id === "saveTok"){
-    var v = $("tok").value.trim();
-    if(!v){ $("setupMsg").textContent = "الصق الكود الأول."; return; }
-    token = v; localStorage.setItem("eltabey_token", v); start();
-    return;
-  }
-  if(b.id === "signOut"){ localStorage.removeItem("eltabey_token"); location.reload(); return; }
-  if(b.id === "publish"){ publish(); return; }
-  var pick = b.getAttribute("data-pick");
-  if(pick){ var inp = document.querySelector('input[data-add="'+pick+'"]'); if(inp) inp.click(); return; }
-  var op = b.getAttribute("data-op");
-  if(op){
-    var id = b.getAttribute("data-id"), i = parseInt(b.getAttribute("data-i"), 10);
-    var arr = albums[id] || [];
-    if(op === "del"){
-      var p = arr[i]; var src = (p && p.src) || p;
-      if(pending[src]) delete pending[src];
-      arr.splice(i, 1); albums[id] = arr; mark();
-    } else if(op === "up" && i > 0){
-      var t = arr[i-1]; arr[i-1] = arr[i]; arr[i] = t; albums[id] = arr; mark();
-    } else if(op === "down" && i < arr.length - 1){
-      var t2 = arr[i+1]; arr[i+1] = arr[i]; arr[i] = t2; albums[id] = arr; mark();
-    }
-  }
-});
-
-function publish(){
-  var paths = Object.keys(pending);
-  if(!paths.length && !dirty){ return; }
-  $("publish").disabled = true;
-  var done = 0;
-  $("pend").textContent = "بيرفع الصور…";
-  var chain = Promise.resolve();
-  paths.forEach(function(p){
-    chain = chain.then(function(){
-      var content = pending[p].split(",")[1];
-      return api("/repos/"+REPO+"/contents/"+p, {
-        method: "PUT",
-        body: JSON.stringify({message: "photo: " + p, content: content, branch: BRANCH})
-      }).then(function(){
-        done++; $("pend").textContent = "رفع " + done + " من " + paths.length + "…";
-      });
-    });
-  });
-  chain.then(function(){
-    return api("/repos/"+REPO+"/contents/data.js", {
-      method: "PUT",
-      body: JSON.stringify({message: "albums update", content: b64enc(dataFile()), sha: dataSha, branch: BRANCH})
-    });
-  }).then(function(){
-    pending = {}; dirty = false;
-    $("pend").innerHTML = '<span class="ok">تم النشر</span> · الموقع بيتحدث خلال دقيقة';
-    return loadData().then(render);
-  }).catch(function(err){
-    $("pend").innerHTML = '<span class="err">مش حصل النشر: '+err.message+'</span>';
-    $("publish").disabled = false;
-  });
+function viewHours(){
+  $("hours").innerHTML=(content.hours||[]).map(function(h,i){
+    return '<div class="svc"><label>الفرع</label><input value="'+esc(h.name)+'" data-hn="'+i+'"><label>المواعيد</label><input value="'+esc(h.time)+'" data-ht="'+i+'">'+
+      '<div class="row" style="margin-top:6px"><button class="danger mini" data-act="delhr" data-i="'+i+'">حذف</button></div></div>';
+  }).join('');
 }
+function render(){viewHero();viewGroups();viewBranches();viewHours();refreshBar()}
 
 function start(){
-  $("setup").hidden = true; $("panel").hidden = false; $("bar").hidden = false;
-  loadData().then(function(){ $("loadMsg").textContent = "اختار خدمة وضيف صور من الموبايل."; render(); })
-  .catch(function(err){
-    $("loadMsg").innerHTML = '<span class="err">الكود مش مقبول أو الشبكة واقعة: '+err.message+'</span>';
+  $("setup").hidden=true;$("panel").hidden=false;$("bar").hidden=false;
+  getFile("content.json").then(function(f){
+    contentSha=f.sha;content=JSON.parse(b64dec(f.content));render();
+  }).catch(function(e){
+    $("pend").innerHTML='<span class="err">مش قادر يحمّل المحتوى: '+esc(e.message)+'</span>';
   });
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  var id=b.id;
+  if(id==="saveTok"){var v=$("tok").value.trim();if(!v){$("setupMsg").textContent="الصق الكود الأول.";return;}token=v;localStorage.setItem("eltabey_token",v);start();return;}
+  if(id==="btnOut"){localStorage.removeItem("eltabey_token");location.reload();return;}
+  if(id==="publish"){publish();return;}
+  if(id==="btnUndo"){undo();return;}
+  if(id==="btnPreview"){preview();return;}
+  if(id==="pvClose"){$("pv").hidden=true;return;}
+  if(id==="editHero"){editHero();return;}
+  if(id==="addSvc"){addService();return;}
+  if(id==="addBranch"){content.branches.push("");mark();viewBranches();return;}
+  if(id==="addHour"){content.hours.push({name:"",time:""});mark();viewHours();return;}
+  var act=b.getAttribute("data-act"); if(!act) return;
+  var gi=+b.getAttribute("data-g"), ii=+b.getAttribute("data-i"), k=+b.getAttribute("data-k");
+  var it=(content.groups[gi]||{items:[]}).items[ii];
+  if(act==="toggle"){var key=gi+":"+ii; openSvc=(openSvc===key?null:key); viewGroups(); return;}
+  if(act==="edit"){editService(gi,ii);}
+  if(act==="del"){
+    if(!confirm("تحذف «"+it.name+"» من الموقع؟ هيتشال من الخدمات والأسعار، وصوره هتتشال من الألبوم.")) return;
+    (content.groups[gi].items).splice(ii,1);
+    if(content.albums) delete content.albums[it.id];
+    mark();viewGroups();
+  }
+  if(act==="pick"){var inp=document.querySelector('input[data-add="'+it.id+'"]'); if(inp) inp.click();}
+  if(act==="delph"){
+    var arr=content.albums[it.id]||[], p=arr[k], src=(p&&p.src)||p;
+    if(pending[src]) delete pending[src];
+    arr.splice(k,1); content.albums[it.id]=arr; mark(); viewGroups();
+  }
+  if(act==="up"&&k>0){var a=content.albums[it.id];var t=a[k-1];a[k-1]=a[k];a[k]=t;mark();viewGroups();}
+  if(act==="down"){var a2=content.albums[it.id];if(k<a2.length-1){var t2=a2[k+1];a2[k+1]=a2[k];a2[k]=t2;mark();viewGroups();}}
+  if(act==="delbr"){content.branches.splice(+b.getAttribute("data-i"),1);mark();viewBranches();}
+  if(act==="delhr"){content.hours.splice(+b.getAttribute("data-i"),1);mark();viewHours();}
+});
+
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.hasAttribute&&t.hasAttribute("data-b")){content.branches[+t.getAttribute("data-b")]=t.value;mark();}
+  if(t.hasAttribute&&t.hasAttribute("data-hn")){content.hours[+t.getAttribute("data-hn")].name=t.value;mark();}
+  if(t.hasAttribute&&t.hasAttribute("data-ht")){content.hours[+t.getAttribute("data-ht")].time=t.value;mark();}
+});
+document.addEventListener("change",function(e){
+  var inp=e.target.closest("input[data-add]"); if(!inp) return;
+  var id=inp.getAttribute("data-add"), files=[].slice.call(inp.files||[]);
+  if(!files.length) return;
+  setPend("بيجهز الصور…");
+  var chain=Promise.resolve();
+  files.forEach(function(f,k){
+    chain=chain.then(function(){return shrink(f)}).then(function(dataUrl){
+      if(!dataUrl) return;
+      var path="images/"+id+"-"+Date.now()+"-"+k+".jpg";
+      pending[path]=dataUrl;
+      content.albums[id]=content.albums[id]||[];
+      content.albums[id].push({src:path});
+      viewGroups();mark();
+    });
+  });
+  chain.then(function(){inp.value=""});
+});
+function shrink(file){
+  return new Promise(function(res){
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){
+      var max=1400,w=img.width,h=img.height;
+      if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max}
+      var c=document.createElement("canvas");c.width=w;c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg",0.82));
+    };
+    img.onerror=function(){res(null)};img.src=url;
+  });
+}
+
+function editHero(){
+  var h=content.hero;
+  var eyebrow=prompt("السطر الصغير فوق (دعاية وإعلان، طباعة · هدايا)",h.eyebrow); if(eyebrow===null) return;
+  var title=prompt("العنوان الكبير (استخدم <br> للسطر الجديد)",h.title); if(title===null) return;
+  var lead=prompt("الوصف تحت العنوان",h.lead); if(lead===null) return;
+  var exp=prompt("سطر الخبرة",h.exp); if(exp===null) return;
+  h.eyebrow=eyebrow;h.title=title;h.lead=lead;h.exp=exp;mark();viewHero();
+}
+function editService(gi,ii){
+  var it=content.groups[gi].items[ii];
+  var name=prompt("اسم الخدمة",it.name); if(name===null) return;
+  var desc=prompt("الوصف",it.desc); if(desc===null) return;
+  var price=prompt("السعر (سيبه فاضي = «اسأل عن السعر»)",it.price||""); if(price===null) return;
+  var groups=content.groups.map(function(g,n){return (n+1)+") "+g.title}).join("  ");
+  var g=prompt("المجموعة؟ اكتب الرقم: "+groups, String(gi+1)); if(g===null) return;
+  var tgt=Math.min(Math.max(parseInt(g,10)-1,0),content.groups.length-1);
+  it.name=name;it.desc=desc;it.price=price;
+  if(tgt!==gi){content.groups[gi].items.splice(ii,1);content.groups[tgt].items.push(it);}
+  mark();viewGroups();
+}
+function addService(){
+  var name=prompt("اسم الخدمة الجديدة"); if(!name) return;
+  var desc=prompt("وصف قصير","")||"";
+  var price=prompt("السعر (سيبه فاضي = «اسأل عن السعر»)" ,"")||"";
+  var groups=content.groups.map(function(g,n){return (n+1)+") "+g.title}).join("  ");
+  var g=prompt("تحطها في أي مجموعة؟ اكتب الرقم: "+groups,"1");
+  var tgt=Math.min(Math.max(parseInt(g,10)-1,0),content.groups.length-1);
+  var id="svc-"+Date.now().toString(36);
+  content.groups[tgt].items.push({id:id,name:name,desc:desc,price:price});
+  content.albums[id]=[];
+  mark();viewGroups();
+}
+
+function preview(){
+  var out=renderSite(content);
+  $("pvFrame").srcdoc=out.html.replace('<link rel="stylesheet" href="style.css">','<base href="'+BASE+'"><link rel="stylesheet" href="style.css">');
+  $("pv").hidden=false;
+}
+
+function publish(){
+  if(!confirm("تنشر التعديلات على الموقع؟")) return;
+  $("publish").disabled=true;
+  var snap={content:JSON.stringify(content),at:Date.now()};
+  var paths=Object.keys(pending), done=0;
+  setPend("بي publie…");
+  var chain=Promise.resolve();
+  paths.forEach(function(p){
+    chain=chain.then(function(){
+      return putFile(p,pending[p].split(",")[1],null,"photo "+p).then(function(){done++;setPend("رفع "+done+" من "+paths.length+"…")});
+    });
+  });
+  var out=renderSite(content);
+  chain=chain.then(function(){return putFile("content.json",JSON.stringify(content,null,2),contentSha,"content update")});
+  chain=chain.then(function(){return getFile("index.html")}).then(function(f){return putFile("index.html",out.html,f.sha,"page update")});
+  chain=chain.then(function(){return getFile("data.js")}).then(function(f){return putFile("data.js",out.dataJs,f.sha,"albums update")});
+  chain.then(function(){
+    return getFile("content.json").then(function(f){
+      contentSha=f.sha;
+      localStorage.setItem("eltabey_undo",JSON.stringify({content:JSON.stringify(content),html:out.html,dataJs:out.dataJs}));
+      pending={};dirty=false;
+      setPend("تم النشر · الموقع بيتحدث خلال دقيقة");
+      refreshBar();
+    });
+  }).catch(function(err){
+    setPend("مش حصل النشر: "+err.message);
+    $("publish").disabled=false;
+  });
+}
+
+function undo(){
+  var raw=localStorage.getItem("eltabey_undo"); if(!raw){return}
+  if(!confirm("ترجع النسخة اللي قبل آخر نشر؟")) return;
+  var snap=JSON.parse(raw);
+  setPend("بيرجع النسخة القديمة…");
+  var c=JSON.parse(snap.content);
+  Promise.resolve()
+    .then(function(){return getFile("content.json")}).then(function(f){return putFile("content.json",snap.content,f.sha,"undo content")})
+    .then(function(){return getFile("index.html")}).then(function(f){return putFile("index.html",snap.html,f.sha,"undo page")})
+    .then(function(){return getFile("data.js")}).then(function(f){return putFile("data.js",snap.dataJs,f.sha,"undo albums")})
+    .then(function(){return getFile("content.json")})
+    .then(function(f){contentSha=f.sha;content=c;localStorage.removeItem("eltabey_undo");dirty=false;render();setPend("رجعت النسخة القديمة");})
+    .catch(function(err){setPend("التراجع مش ناجح: "+err.message)});
 }
 if(token) start();
 </script>
