@@ -76,6 +76,12 @@ footer{background:#1d1a16;color:#bdb5a8;text-align:center;padding:20px 0 26px;fo
 @media(max-width:640px){.al-nav{position:absolute;bottom:60px;z-index:2;width:44px;height:44px;background:#00000099}.al-prev{right:12px}.al-next{left:12px}}
 .info .br{display:block}
 
+.hours{display:grid;gap:12px}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.hcard b{color:var(--brand2);font-weight:700}
+.hcard span{font-weight:700;background:#f3ece0;border-radius:999px;padding:4px 14px}
+@media(min-width:720px){.hours{grid-template-columns:repeat(2,1fr)}}
+
 @media(max-width:520px){
   .bar{gap:10px;padding-top:7px;padding-bottom:7px}
   .logo{width:36px;height:36px;font-size:20px;border-radius:9px}
