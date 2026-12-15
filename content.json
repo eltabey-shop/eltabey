@@ -55,7 +55,8 @@
           "id": "gate-wall-lettering",
           "name": "كتابة على البوابات والحوائط",
           "desc": "حروف وأسماء مكتوبة على البوابات والحيطان للمحلات والمكاتب.",
-          "price": ""
+          "price": "",
+          "photo": "office-sign.jpg"
         }
       ]
     },
@@ -67,13 +68,15 @@
           "id": "business-cards",
           "name": "كروت شخصية",
           "desc": "كارت فيه اسمك وشغلك وطرق التواصل.",
-          "price": ""
+          "price": "",
+          "photo": "cards-personal.jpg"
         },
         {
           "id": "id-cards-color-sep",
           "name": "كارنيهات وبادجات وفصل ألوان",
           "desc": "بطاقات تعريف للموظفين والطلاب، مع تجهيز التصميم وفصل ألوانه قبل الطباعة.",
-          "price": ""
+          "price": "",
+          "photo": "cards-id.jpg"
         },
         {
           "id": "shields-trophies",
