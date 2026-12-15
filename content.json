@@ -24,43 +24,39 @@
      "id": "wood-sign",
      "name": "يفط خشب",
      "desc": "لافتة من الخشب لواجهة المحل أو المكتب.",
-     "price": "",
-     "photo": "work-wood-sign.jpg"
+     "price": ""
     },
     {
      "id": "wood-sign-lit",
      "name": "يفط خشب مضيئة",
      "desc": "لافتة خشب بإضاءة، تظهر بالليل من بعيد.",
-     "price": "",
-     "photo": "work-lit-wood.jpg"
+     "price": ""
     },
     {
      "id": "metal-sign-lit",
      "name": "يفط معدن مضيئة",
      "desc": "لافتة معدن مضيئة لواجهات المحلات والشركات.",
      "price": "",
-     "photo": "work-lit-metal.jpg"
+     "photo": "work-lit-metal.jpg",
+     "photos": true
     },
     {
      "id": "banner-vinyl-flex",
      "name": "بنر وفنيل وفليكس",
      "desc": "إعلانات كبيرة مطبوعة للمناسبات والعروض والواجهات، وملصقات للزجاج والحوائط والسيارات.",
-     "price": "",
-     "photo": "work-banner.jpg"
+     "price": ""
     },
     {
      "id": "door-sign",
      "name": "لوحات أبواب",
      "desc": "لوحة صغيرة على الباب بالاسم أو رقم الغرفة.",
-     "price": "",
-     "photo": "work-door-plate.jpg"
+     "price": ""
     },
     {
      "id": "gate-wall-lettering",
      "name": "كتابة على البوابات والحوائط",
      "desc": "حروف وأسماء مكتوبة على البوابات والحيطان للمحلات والمكاتب.",
-     "price": "",
-     "photo": "work-wall-lettering.jpg"
+     "price": ""
     }
    ]
   },

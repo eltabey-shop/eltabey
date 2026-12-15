@@ -136,16 +136,17 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 12px - var(--secpad))}
 .shot.has-photo{background:linear-gradient(160deg,#f8f0e2,#e9dcc6)}
 .shot.has-photo .shot-img{filter:drop-shadow(0 10px 18px rgba(0,0,0,.22))}
 
-/* ===== شريط أعمالنا ===== */
-.works-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 18px 14px;margin:0 -18px;
-  scroll-snap-type:x mandatory;scroll-padding-inline:18px;-webkit-overflow-scrolling:touch}
-.works-strip::-webkit-scrollbar{height:0;display:none}
-.works .works-item{position:relative;inset:auto;flex:none;height:150px;border-radius:14px;overflow:hidden;
-  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);cursor:zoom-in;
-  scroll-snap-align:start;display:block;padding:0}
-.works .works-item img{height:100%;width:auto;display:block}
-.works .works-item:hover{box-shadow:var(--shadow)}
-@media(min-width:720px){.works .works-item{height:210px}}
+/* شريط صور صغير جوه كارت الصنف */
+.card-strip{display:flex;gap:8px;overflow-x:auto;padding:0 14px 14px;min-width:0;
+  scroll-snap-type:x mandatory;scroll-padding-inline:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.card-strip::-webkit-scrollbar{height:0;display:none}
+.card-strip .strip-item{position:relative;inset:auto;flex:none;height:92px;border-radius:10px;overflow:hidden;
+  border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-sm);cursor:zoom-in;padding:0;
+  scroll-snap-align:start;display:block}
+.card-strip .strip-item img{height:100%;width:auto;display:block}
+.card-strip .strip-item:hover{box-shadow:var(--shadow)}
+@media(min-width:720px){.card-strip .strip-item{height:120px}}
+
 .card-b{padding:14px 16px 16px;display:grid;gap:8px;flex:1}
 .card h4{color:var(--ink);font-size:1.04em}
 .card p{margin:0;color:var(--mut);font-size:.93em}
