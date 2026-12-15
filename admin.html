@@ -210,6 +210,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
   var id=b.id;
   if(id==="saveTok"){var v=String($("tok").value||"").replace(/\s+/g,"");if(!v){$("setupMsg").textContent="الصق الكود الأول.";return;}
+    if(/\u2026|\.\.\./.test(v)){$("setupMsg").textContent="الكود اللي اتلصق فيه نقط (…) يعني ده نص مختصر مش الكود كامل. افتح صفحة الفولت، دوس «إظهار» الأول، بعدين «نسخ»، وبعدين الصقه هنا.";return;}
     if(!/^(github_pat_|ghp_)/.test(v)){$("setupMsg").textContent="الكود لازم يبدأ بـ github_pat_. اللي اتلصق طوله "+v.length+" حرف ومش شكله كود جيت هاب، يعني النسخ ناقص. ارجع لصفحة الفولت ودوس «إظهار» وبعدين «نسخ».";return;}
     token=v;localStorage.setItem("eltabey_token",v);
     $("setupMsg").textContent="اتحفظ كود بطول "+v.length+" حرف، بجرب الاتصال بجيت هاب…";start();return;}
