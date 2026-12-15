@@ -6,7 +6,7 @@
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
   // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
   // ما يفضلش ماسك نسخة قديمة من الكاش.
-  var V = "20261215i";
+  var V = "20261215j";
   function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
   function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 
@@ -57,7 +57,7 @@
     if(hero.exp) a('      <p class="exp">'+esc(hero.exp)+'</p>');
     a('      <div class="actions"><a class="btn wa big" href="'+wa(c,DEFAULT_MSG)+'" target="_blank" rel="noopener">'+esc(hero.cta1)+'</a><a class="btn ghost big" href="#services">'+esc(hero.cta2)+'</a></div>');
     a('    </div>');
-    a('    <div class="hero-shot"><img src="hero.jpg" alt="يفطة كبيرة من شغل المكتب" width="1200" height="298"></div>');
+    a('    <div class="hero-shot"><img src="hero.png" alt="'+esc(c.brand)+'" width="900" height="900"></div>');
     a('  </div>');
     a('</section>');
     var ab = c.about || {};
@@ -66,14 +66,11 @@
     a('    <h2>'+esc(ab.title||"عن المكتب")+'</h2>');
     a('    <p class="sub">'+esc(ab.sub||"")+'</p>');
     a('    <div class="about-grid">');
-    a('      <figure class="about-photo reveal"><img src="office-sign.jpg" alt="يفطة المكتب" width="556" height="960"></figure>');
-    a('      <div class="about-body">');
-    a('        <p class="about-text reveal">'+esc(ab.text||"")+'</p>');
-    a('        <div class="feats">');
+    a('      <p class="about-text reveal">'+esc(ab.text||"")+'</p>');
+    a('      <div class="feats">');
     (ab.feats||[]).forEach(function(f){
-      a('          <div class="feat reveal"><b>'+esc(f.title)+'</b><span>'+esc(f.text)+'</span></div>');
+      a('        <div class="feat reveal"><b>'+esc(f.title)+'</b><span>'+esc(f.text)+'</span></div>');
     });
-    a('        </div>');
     a('      </div>');
     a('    </div>');
     a('  </div>');
