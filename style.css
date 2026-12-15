@@ -220,8 +220,19 @@ footer .wrap:after{content:"";display:block;height:3px;width:64px;margin:14px au
   .al-nav{position:absolute;bottom:64px;z-index:2;width:44px;height:44px;background:#00000099}
   .al-prev{right:12px}.al-next{left:12px}
 }
+@media(max-width:719px){
+  /* الصورة تفضل صغيرة ومحترمة على الموبايل */
+  .about-photo img{aspect-ratio:1/1;max-height:330px;object-position:center 38%}
+}
 @media(max-width:359px){
   .phone{display:none}
+  /* شاشات ضيقة: لازم الأزرار تفضل في أول شاشة */
+  .hero{padding:18px 0 30px}
+  h1{font-size:clamp(25px,7.6vw,32px)}
+  .lead{font-size:.95em;margin-bottom:14px}
+  .exp{margin-bottom:14px;font-size:.8em}
+  .actions .btn.big{padding:12px 20px;font-size:.94em}
+  .welcome span{font-size:.76em;padding:6px 12px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
