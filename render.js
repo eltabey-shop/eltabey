@@ -6,7 +6,7 @@
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
   // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
   // ما يفضلش ماسك نسخة قديمة من الكاش.
-  var V = "20261215u";
+  var V = "20261215v";
   function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
   function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 
@@ -22,6 +22,8 @@
     a('<meta name="theme-color" content="#faf6ef">');
     a('<title>'+esc(c.title)+'</title>');
     a('<meta name="description" content="'+esc(c.description)+'">');
+    a('<link rel="icon" type="image/png" href="logo.png">');
+    a('<link rel="apple-touch-icon" href="logo.png">');
     a('<link rel="stylesheet" href="style.css?v='+V+'">');
     a('<script>document.documentElement.className+=" js";</script>');
     a('</head>');
@@ -29,7 +31,7 @@
     a('<div class="progress" id="progress" aria-hidden="true"></div>');
     a('<header class="top">');
     a('  <div class="wrap bar">');
-    a('    <a class="brand" href="#top"><span class="logo">ت</span><span>'+esc(c.brand)+'<small>'+esc(c.brandSub)+'</small></span><em class="lat">'+esc(c.lat)+'</em></a>');
+    a('    <a class="brand" href="#top"><img class="logo-img" src="logo.png" alt="لوجو مكتب التابعي" width="44" height="44"><span>'+esc(c.brand)+'<small>'+esc(c.brandSub)+'</small></span><em class="lat">'+esc(c.lat)+'</em></a>');
     a('    <nav>');
     a('      <a href="#about">عن المكتب</a><a href="#services">الأصناف</a><a href="#hours">المواعيد</a><a href="#contact">تواصل</a>');
     a('    </nav>');

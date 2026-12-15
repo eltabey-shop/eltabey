@@ -33,6 +33,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:900;letter-spacing:-.01em}
 .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:900;line-height:1.15;font-size:1.02em}
 .brand small{display:block;font-weight:700;color:var(--mut);font-size:.68em;letter-spacing:.02em}
+.logo-img{width:48px;height:48px;flex:none;display:block;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(160,16,8,.35))}
 .logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;color:#fff;background:linear-gradient(160deg,var(--red-2),var(--red-3));box-shadow:0 8px 18px rgba(160,16,8,.35);flex:none}
 .lat{font-style:normal;font-size:.64em;letter-spacing:.18em;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px;align-self:center}
 nav{display:none;gap:22px;margin-inline-start:auto;color:var(--soft);font-weight:800;font-size:.9em}
@@ -209,6 +210,7 @@ footer .wrap:after{content:"";display:block;height:3px;width:64px;margin:14px au
   .brand{min-width:0;flex:1 1 auto;font-size:.95em;gap:9px}
   .brand small{font-size:.64em}
   .logo{width:36px;height:36px;font-size:20px;border-radius:11px;flex:none}
+  .logo-img{width:44px;height:44px}
   .lat{display:none}
   .cta{gap:8px;flex:none}
   .phone{font-size:.76em}
