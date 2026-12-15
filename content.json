@@ -36,7 +36,8 @@
           "id": "metal-sign-lit",
           "name": "يفط معدن مضيئة",
           "desc": "لافتة معدن مضيئة لواجهات المحلات والشركات.",
-          "price": ""
+          "price": "",
+          "photo": "sign-lit.jpg"
         },
         {
           "id": "banner-vinyl-flex",

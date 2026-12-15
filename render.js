@@ -6,7 +6,7 @@
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
   // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
   // ما يفضلش ماسك نسخة قديمة من الكاش.
-  var V = "20261215j";
+  var V = "20261215k";
   function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
   function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 
@@ -85,7 +85,9 @@
       a('      <div class="cards">');
       (g.items||[]).forEach(function(it){
         a('        <article class="card" data-service="'+esc(it.id)+'">'
-          +'<div class="shot" aria-hidden="true"><span class="shot-ic">'+esc(g.icon)+'</span><span class="shot-t">'+esc(g.title)+'</span></div>'
+          +'<div class="shot">'+(it.photo
+            ? '<img class="shot-img" src="'+esc(it.photo)+'" alt="'+esc(it.name)+'" loading="lazy">'
+            : '<span class="shot-ic" aria-hidden="true">'+esc(g.icon)+'</span><span class="shot-t" aria-hidden="true">'+esc(g.title)+'</span>')+'</div>'
           +'<div class="card-b"><h4>'+esc(it.name)+'</h4><p>'+esc(it.desc)+'</p>'
           +'<a class="chip" href="'+wa(c,"السلام عليكم، عايز أعرف سعر: "+it.name)+'" target="_blank" rel="noopener">اسأل عن السعر</a></div></article>');
       });
