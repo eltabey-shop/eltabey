@@ -124,6 +124,7 @@
 
 /* card photo viewer */
 (function(){
+  function init(){
   var v = document.getElementById('photoViewer');
   if(!v) return;
   var im = v.querySelector('img'), last = null;
@@ -151,4 +152,7 @@
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && v.classList.contains('on')) close();
   });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
