@@ -6,7 +6,7 @@
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
   // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
   // ما يفضلش ماسك نسخة قديمة من الكاش.
-  var V = "20261215m";
+  var V = "20261215n";
   function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
   function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 
@@ -86,7 +86,7 @@
       (g.items||[]).forEach(function(it){
         a('        <article class="card" data-service="'+esc(it.id)+'">'
           +'<div class="shot">'+(it.photo
-            ? '<img class="shot-img" src="'+esc(it.photo)+'" alt="'+esc(it.name)+'" loading="lazy">'
+            ? '<button class="shot-open" type="button" data-photo="'+esc(it.photo)+'" data-alt="'+esc(it.name)+'" aria-label="اعرض صورة '+esc(it.name)+' كاملة"><img class="shot-img" src="'+esc(it.photo)+'" alt="'+esc(it.name)+'" loading="lazy"><span class="shot-zoom" aria-hidden="true">&#43;</span></button>'
             : '<span class="shot-ic" aria-hidden="true">'+esc(g.icon)+'</span><span class="shot-t" aria-hidden="true">'+esc(g.title)+'</span>')+'</div>'
           +'<div class="card-b"><h4>'+esc(it.name)+'</h4><p>'+esc(it.desc)+'</p>'
           +'<a class="chip" href="'+wa(c,"السلام عليكم، عايز أعرف سعر: "+it.name)+'" target="_blank" rel="noopener">اسأل عن السعر</a></div></article>');
@@ -160,6 +160,10 @@
     a('</div>');
     a('<script src="data.js?v='+V+'"></script>');
     a('<script src="app.js?v='+V+'"></script>');
+    a('    <div class="photo-view" id="photoViewer" role="dialog" aria-modal="true" aria-label="صورة الخدمة" aria-hidden="true">'
+      +'<button class="pv-x" type="button" aria-label="إغلاق الصورة">&times;</button>'
+      +'<img alt="">'
+      +'</div>');
     a('</body>');
     a('</html>');
     var html = o.join("\n") + "\n";

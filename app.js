@@ -121,3 +121,34 @@
     Array.prototype.forEach.call(revs, function(el){ el.classList.add("in"); });
   }
 })();
+
+/* card photo viewer */
+(function(){
+  var v = document.getElementById('photoViewer');
+  if(!v) return;
+  var im = v.querySelector('img'), last = null;
+  function open(src, alt){
+    if(!src) return;
+    im.src = src; im.alt = alt || '';
+    v.classList.add('on'); v.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll');
+    last = document.activeElement;
+    var x = v.querySelector('.pv-x'); if(x) x.focus({preventScroll:true});
+  }
+  function close(){
+    v.classList.remove('on'); v.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll');
+    im.removeAttribute('src');
+    if(last && last.focus) last.focus({preventScroll:true});
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.shot-open') : null;
+    if(!b) return;
+    e.preventDefault();
+    open(b.getAttribute('data-photo'), b.getAttribute('data-alt'));
+  });
+  v.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && v.classList.contains('on')) close();
+  });
+})();
