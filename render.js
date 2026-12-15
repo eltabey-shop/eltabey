@@ -6,7 +6,7 @@
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
   // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
   // ما يفضلش ماسك نسخة قديمة من الكاش.
-  var V = "20261215s";
+  var V = "20261215t";
   function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
   function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 
@@ -31,7 +31,7 @@
     a('  <div class="wrap bar">');
     a('    <a class="brand" href="#top"><span class="logo">ت</span><span>'+esc(c.brand)+'<small>'+esc(c.brandSub)+'</small></span><em class="lat">'+esc(c.lat)+'</em></a>');
     a('    <nav>');
-    a('      <a href="#about">عن المكتب</a><a href="#services">الأصناف</a><a href="#prices">الأسعار</a><a href="#hours">المواعيد</a><a href="#contact">تواصل</a>');
+    a('      <a href="#about">عن المكتب</a><a href="#services">الأصناف</a><a href="#hours">المواعيد</a><a href="#contact">تواصل</a>');
     a('    </nav>');
     a('    <div class="cta">');
     a('      <a class="phone" href="tel:'+esc(c.phone)+'" dir="ltr">'+esc(c.phone)+'</a>');
@@ -40,7 +40,6 @@
     a('  </div>');
     a('  <nav class="tabs" aria-label="أقسام الموقع"><div class="wrap tabs-in">');
     a('    <a href="#services">الأصناف</a>');
-    a('    <a href="#prices">الأسعار</a>');
     a('    <a href="#hours">المواعيد</a>');
     a('    <a href="#contact" class="t-contact">تواصل</a>');
     a('  </div></nav>');
@@ -92,21 +91,6 @@
           +'<a class="chip" href="'+wa(c,"السلام عليكم، عايز أعرف سعر: "+it.name)+'" target="_blank" rel="noopener">اسأل عن السعر</a></div></article>');
       });
       a('      </div>');
-      a('    </div>');
-    });
-    a('  </div>');
-    a('</section>');
-    a('<section id="prices" class="wrap sec">');
-    a('  <h2>الأسعار</h2>');
-    a('  <p class="sub">السعر بيختلف حسب المقاس والخامة والكمية. اتصل بنا ونديك سعر واضح.</p>');
-    a('  <div id="pricelist" class="pricelist">');
-    (c.groups||[]).forEach(function(g){
-      a('    <div class="pgroup reveal">');
-      a('      <h3>'+esc(g.title)+'</h3>');
-      (g.items||[]).forEach(function(it){
-        var label = (it.price && String(it.price).trim()) ? esc(it.price) : 'اسأل عن السعر';
-        a('      <a class="prow" href="'+wa(c,"السلام عليكم، عايز أعرف سعر: "+it.name)+'" target="_blank" rel="noopener"><span>'+esc(it.name)+'</span><b class="call">'+label+'</b></a>');
-      });
       a('    </div>');
     });
     a('  </div>');
