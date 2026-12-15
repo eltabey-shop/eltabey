@@ -6,7 +6,7 @@
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
   // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
   // ما يفضلش ماسك نسخة قديمة من الكاش.
-  var V = "20261215h";
+  var V = "20261215i";
   function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
   function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 

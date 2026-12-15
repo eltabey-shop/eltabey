@@ -221,8 +221,8 @@ footer .wrap:after{content:"";display:block;height:3px;width:64px;margin:14px au
   .al-prev{right:12px}.al-next{left:12px}
 }
 @media(max-width:719px){
-  /* الصورة تفضل صغيرة ومحترمة على الموبايل */
-  .about-photo img{aspect-ratio:1/1;max-height:330px;object-position:center 38%}
+  /* الصورة تفضل صغيرة ومحترمة على الموبايل، والقص على الخط العربي */
+  .about-photo img{height:220px;aspect-ratio:auto;object-fit:cover;object-position:28% 42%}
 }
 @media(max-width:359px){
   .phone{display:none}
