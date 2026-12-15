@@ -6,7 +6,7 @@
   var DEFAULT_MSG = "السلام عليكم، عايز أستفسر عن خدمة عندكم.";
   // رقم النسخة: بيتغير مع كل تعديل في style.css أو app.js عشان موبايل الزائر
   // ما يفضلش ماسك نسخة قديمة من الكاش.
-  var V = "20261215c";
+  var V = "20261215e";
   function arNum(n){ return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
   function countWord(n){ return n===1 ? "صنف واحد" : n===2 ? "صنفين" : arNum(n)+" أصناف"; }
 
@@ -49,14 +49,16 @@
     a('<section class="hero">');
     a('  <div class="hero-glow"></div>');
     a('  <div class="wrap hero-in">');
-    a('    <p class="welcome"><span>'+esc(hero.welcome||"أهلا بك في مكتب التابعي للدعاية والإعلان")+'</span></p>');
-    a('    <p class="eyebrow">'+esc(hero.eyebrow)+'</p>');
-    a('    <h1>'+String(hero.title||"")+'</h1>');
-    a('    <p class="lead">'+esc(hero.lead)+'</p>');
-    if(hero.exp) a('    <p class="exp">'+esc(hero.exp)+'</p>');
-    a('    <div class="actions"><a class="btn wa big" href="'+wa(c,DEFAULT_MSG)+'" target="_blank" rel="noopener">'+esc(hero.cta1)+'</a><a class="btn ghost big" href="#services">'+esc(hero.cta2)+'</a></div>');
+    a('    <div class="hero-copy">');
+    a('      <p class="welcome"><span>'+esc(hero.welcome||"أهلا بك في مكتب التابعي للدعاية والإعلان")+'</span></p>');
+    a('      <p class="eyebrow">'+esc(hero.eyebrow)+'</p>');
+    a('      <h1>'+String(hero.title||"")+'</h1>');
+    a('      <p class="lead">'+esc(hero.lead)+'</p>');
+    if(hero.exp) a('      <p class="exp">'+esc(hero.exp)+'</p>');
+    a('      <div class="actions"><a class="btn wa big" href="'+wa(c,DEFAULT_MSG)+'" target="_blank" rel="noopener">'+esc(hero.cta1)+'</a><a class="btn ghost big" href="#services">'+esc(hero.cta2)+'</a></div>');
+    a('    </div>');
+    a('    <div class="hero-shot"><img src="hero.png" alt="'+esc(c.brand)+'" width="900" height="900"></div>');
     a('  </div>');
-    a('  <div class="hero-edge"></div>');
     a('</section>');
     var ab = c.about || {};
     a('<section id="about" class="sec about">');
@@ -82,7 +84,10 @@
       a('      <h3><span class="ic">'+esc(g.icon)+'</span>'+esc(g.title)+'</h3>');
       a('      <div class="cards">');
       (g.items||[]).forEach(function(it){
-        a('        <article class="card" data-service="'+esc(it.id)+'"><h4>'+esc(it.name)+'</h4><p>'+esc(it.desc)+'</p></article>');
+        a('        <article class="card" data-service="'+esc(it.id)+'">'
+          +'<div class="shot" aria-hidden="true"><span class="shot-ic">'+esc(g.icon)+'</span><span class="shot-t">'+esc(g.title)+'</span></div>'
+          +'<div class="card-b"><h4>'+esc(it.name)+'</h4><p>'+esc(it.desc)+'</p>'
+          +'<a class="chip" href="'+wa(c,"السلام عليكم، عايز أعرف سعر: "+it.name)+'" target="_blank" rel="noopener">اسأل عن السعر <i>›</i></a></div></article>');
       });
       a('      </div>');
       a('    </div>');
