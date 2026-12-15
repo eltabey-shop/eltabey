@@ -36,8 +36,7 @@
           "id": "metal-sign-lit",
           "name": "يفط معدن مضيئة",
           "desc": "لافتة معدن مضيئة لواجهات المحلات والشركات.",
-          "price": "",
-          "photo": "sign-lit.jpg"
+          "price": ""
         },
         {
           "id": "banner-vinyl-flex",
@@ -55,8 +54,7 @@
           "id": "gate-wall-lettering",
           "name": "كتابة على البوابات والحوائط",
           "desc": "حروف وأسماء مكتوبة على البوابات والحيطان للمحلات والمكاتب.",
-          "price": "",
-          "photo": "office-sign.jpg"
+          "price": ""
         }
       ]
     },
@@ -68,15 +66,13 @@
           "id": "business-cards",
           "name": "كروت شخصية",
           "desc": "كارت فيه اسمك وشغلك وطرق التواصل.",
-          "price": "",
-          "photo": "cards-personal.jpg"
+          "price": ""
         },
         {
           "id": "id-cards-color-sep",
           "name": "كارنيهات وبادجات وفصل ألوان",
           "desc": "بطاقات تعريف للموظفين والطلاب، مع تجهيز التصميم وفصل ألوانه قبل الطباعة.",
-          "price": "",
-          "photo": "cards-id.jpg"
+          "price": ""
         },
         {
           "id": "shields-trophies",
