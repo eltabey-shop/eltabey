@@ -235,7 +235,8 @@ footer .wrap:after{content:"";display:block;height:3px;width:64px;margin:14px au
 }
 
 /* card photo tap-to-open viewer */
-.shot-open{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;-webkit-tap-highlight-color:transparent}
+.shot{overflow:hidden}
+.shot-open{position:absolute;inset:0;display:block;padding:0;border:0;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .shot-zoom{position:absolute;inset-inline-end:6px;bottom:6px;width:26px;height:26px;border-radius:50%;
   background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:26px;text-align:center;font-weight:700;pointer-events:none}
 .photo-view{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
