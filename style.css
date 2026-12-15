@@ -120,7 +120,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 12px - var(--secpad))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#dcc9ab}
 /* مكان الصورة في الكارت — بيتغير لما توصل صور الشغل */
-.shot{position:relative;aspect-ratio:4/3;display:grid;place-items:center;gap:6px;
+.shot{position:relative;aspect-ratio:5/3;display:grid;place-items:center;gap:6px;
   background:
     radial-gradient(60% 60% at 30% 20%,rgba(255,199,44,.28),transparent 65%),
     repeating-linear-gradient(135deg,rgba(160,16,8,.14) 0 12px,rgba(160,16,8,.05) 12px 24px),
