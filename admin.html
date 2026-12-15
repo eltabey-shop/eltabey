@@ -195,15 +195,24 @@ function start(){
   $("setup").hidden=true;$("panel").hidden=false;$("bar").hidden=false;
   getFile("content.json").then(function(f){
     contentSha=f.sha;content=JSON.parse(b64dec(f.content));render();
+    $("setupMsg").textContent="تمام، متصل بجيت هاب بكود بطول "+token.length+" حرف.";
   }).catch(function(e){
-    $("pend").innerHTML='<span class="err">مش قادر يحمّل المحتوى: '+esc(e.message)+'</span>';
+    var m=String(e.message||"");
+    var hint="";
+    if(/bad credentials|401/i.test(m)){
+      hint=" — جيت هاب رفض الكود. الطول اللي وصلنا: "+token.length+" حرف. لازم يكون 93 حرف ويبدأ بـ github_pat_، فارجع لصفحة الفولت ودوس «إظهار» وبعدين «نسخ» والصقه تاني.";
+    }
+    $("pend").innerHTML='<span class="err">مش قادر يحمّل المحتوى: '+esc(m)+esc(hint)+'</span>';
   });
 }
 
 document.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
   var id=b.id;
-  if(id==="saveTok"){var v=$("tok").value.trim();if(!v){$("setupMsg").textContent="الصق الكود الأول.";return;}token=v;localStorage.setItem("eltabey_token",v);start();return;}
+  if(id==="saveTok"){var v=String($("tok").value||"").replace(/\s+/g,"");if(!v){$("setupMsg").textContent="الصق الكود الأول.";return;}
+    if(!/^(github_pat_|ghp_)/.test(v)){$("setupMsg").textContent="الكود لازم يبدأ بـ github_pat_. اللي اتلصق طوله "+v.length+" حرف ومش شكله كود جيت هاب، يعني النسخ ناقص. ارجع لصفحة الفولت ودوس «إظهار» وبعدين «نسخ».";return;}
+    token=v;localStorage.setItem("eltabey_token",v);
+    $("setupMsg").textContent="اتحفظ كود بطول "+v.length+" حرف، بجرب الاتصال بجيت هاب…";start();return;}
   if(id==="btnOut"){localStorage.removeItem("eltabey_token");location.reload();return;}
   if(id==="publish"){publish();return;}
   if(id==="btnUndo"){undo();return;}
